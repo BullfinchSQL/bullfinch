@@ -1,55 +1,70 @@
-[![Build Status (GitHub)](https://github.com/FirebirdSQL/firebird/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/FirebirdSQL/firebird/actions/workflows/main.yml?query=branch%3Amaster)
-[![Build Status (AppVeyor)](https://ci.appveyor.com/api/projects/status/github/FirebirdSQL/firebird?branch=master&svg=true)](https://ci.appveyor.com/project/FirebirdSQL/firebird)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/FirebirdSQL/firebird)
+<p align="center">
+  <img src="doc/branding/bullfinch.svg" width="156" alt="BullfinchSQL logo">
+</p>
+<h1 align="center">BullfinchSQL</h1>
+<p align="center">An independent fork of the Firebird relational database</p>
+<p align="center">
+  <a href="https://github.com/BullfinchSQL/bullfinch/issues">Issues</a> ·
+  <a href="https://github.com/BullfinchSQL/bullfinch/pulls">Pull requests</a> ·
+  <a href="https://github.com/BullfinchSQL/bullfinch/discussions">Discussions</a>
+</p>
 
-# Firebird README
+BullfinchSQL gives developers a place to review, test and integrate proposed changes to
+[Firebird](https://github.com/FirebirdSQL/firebird) while upstream review is still open.
+Our goal is to shorten the time between a working patch and a build that others can try.
 
-Firebird is a relational database offering many ANSI SQL standard features that runs on Linux, Windows, MacOS and a variety of Unix platforms. Firebird offers excellent concurrency, high performance, and powerful language support for stored procedures and triggers. It has been used in production systems, under a variety of names, since 1981.
+**Project status** · Early development. Use `main` for testing with disposable copies of your
+databases. We aim to preserve compatibility with Firebird clients, SQL and database files.
+Verify compatibility with your workload before relying on a particular revision.
 
-The Firebird Project is a commercially independent project of C/C++ programmers, technical advisors and supporters developing and enhancing a multi-platform relational database management system based on the source code released by Inprise Corporation on 25 July, 2000.
+## Bring a patch to BullfinchSQL
 
-## Basic information
+Already have a Firebird pull request? [Open an issue here](https://github.com/BullfinchSQL/bullfinch/issues)
+with a link to the original PR. You can keep working in your existing branch.
 
-* https://firebirdsql.org/
-* https://firebirdsql.org/en/historical-reference/
-* https://firebirdsql.org/en/features/
+- **For a bug fix**, include a minimal reproducer, the affected version and the expected result.
+- **For a performance change**, include the query, plan, test data and measurements before and after the patch.
+- **For a new feature**, describe the use case and any effects on existing applications, drivers or database files.
 
-## Downloads
+We aim to keep review decisions public, preserve authorship and share useful tests and fixes
+with the Firebird project. When a patch needs more work, the review should explain what remains
+open and how to verify the next revision.
 
-* [Firebird Server Packages](https://firebirdsql.org/en/server-packages)
-  * [Firebird 5.0](https://firebirdsql.org/en/firebird-5-0)
-  * [Firebird 4.0](https://firebirdsql.org/en/firebird-4-0)
-  * [Firebird 3.0](https://firebirdsql.org/en/firebird-3-0)
-* [Docker images](https://hub.docker.com/r/firebirdsql/firebird)
-* [Connectivity](https://firebirdsql.org/en/connectivity) (drivers)
+## Build from source
 
-## Documentation
+On Linux, install the prerequisites for the [Firebird build toolchain](https://firebirdsql.org/en/building-the-code/),
+then run the following commands.
 
-* https://firebirdsql.org/en/documentation/
-  * [Firebird 5 Quick Start Guide](https://firebirdsql.org/file/documentation/html/en/firebirddocs/qsg5/firebird-5-quickstartguide.html)
-  * [Firebird 5.0 Language Reference](https://firebirdsql.org/file/documentation/html/en/refdocs/fblangref50/firebird-50-language-reference.html)
-  * [Firebird 5.0.x Release Notes](https://firebirdsql.org/file/documentation/release_notes/html/en/5_0/rlsnotes50.html)
-  * [Firebird Configuration Reference](https://firebirdsql.org/file/documentation/html/en/refdocs/fbconf/firebird-configuration-reference.html)
-  * ... [and more](https://firebirdsql.org/en/documentation/)
-* https://firebirdfaq.org/
+```sh
+git clone https://github.com/BullfinchSQL/bullfinch.git
+cd bullfinch
+./autogen.sh
+make
+```
 
-## Licensing
+Record the exact revision with `git rev-parse HEAD`. For regression testing, see the
+[Firebird QA suite](https://github.com/FirebirdSQL/firebird-qa). When comparing a patch
+with upstream, use the same test data, server configuration and QA revision for both builds.
 
-The source code is released under variants of the Mozilla Public Licence 1.1 (MPL):
+## Contribute
 
-* https://firebirdsql.org/en/initial-developer-s-public-license-version-1-0/
-* https://firebirdsql.org/en/interbase-public-license/
+For new work, fork this repository, branch from `main` and open a pull request with a test or reproduction steps.
+For changes to the on-disk structure (ODS), wire protocol or public API, start a
+[design discussion](https://github.com/BullfinchSQL/bullfinch/discussions) first.
 
-## Development
+Report BullfinchSQL bugs in [our issue tracker](https://github.com/BullfinchSQL/bullfinch/issues).
+Include the commit ID, operating system, server mode and steps to reproduce. If the problem also
+occurs in Firebird, link the corresponding upstream report when available.
 
-The source code can be found at:  
-https://github.com/FirebirdSQL/firebird
+## Origins and licensing
 
-Build instructions are here:
-https://firebirdsql.org/en/building-the-code/
+BullfinchSQL is maintained independently of the Firebird Project. It builds on the work of
+the Firebird contributors and the original InterBase source code released by Inprise Corporation
+on 25 July 2000.
 
-Bugs and feature requests should be submitted at:  
-https://github.com/FirebirdSQL/firebird/issues
+The inherited source code is covered by the [InterBase Public License](https://firebirdsql.org/en/interbase-public-license/)
+and the [Initial Developer’s Public License](https://firebirdsql.org/en/initial-developer-s-public-license-version-1-0/),
+as applicable. See individual files for copyright and license notices. Third-party components
+retain their respective licenses.
 
-You may find more details at:  
-https://firebirdsql.org/en/development/
+[Firebird documentation](https://firebirdsql.org/en/documentation/) · [Upstream source](https://github.com/FirebirdSQL/firebird) · [Project history](https://firebirdsql.org/en/historical-reference/)
